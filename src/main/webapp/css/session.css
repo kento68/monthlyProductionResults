@@ -1,0 +1,6 @@
+/* 月次画面・名前マスタ共通のセッション操作。既存フォームやボタンの配置に干渉させない。 */
+.session-actions { display:flex; justify-content:flex-end; align-items:center; gap:16px; flex-wrap:wrap; padding:12px 24px; background:#e8eff4; color:#233e4d; position:relative; z-index:2; }
+.session-actions form { margin:0; padding:0; }
+.session-actions a { color:#233e4d; }
+.session-actions button { min-height:44px; padding:8px 16px; border:1px solid #aac0ce; border-radius:4px; background:white; color:#233e4d; cursor:pointer; font-size:14px; }
+@media print { .session-actions { display:none; } }

@@ -1,0 +1,1264 @@
+@charset "UTF-8";
+
+/* 拡大表示用レイアウト。集計式や検索条件は変えず、左メニューで必要なグループを切り替える。 */
+.workspace-layout {
+    font-size: 16px;
+    line-height: 1.6;
+    background: #091827;
+    --muted: #b1c7da;
+    --line: #35536d
+}
+
+.workspace-layout [data-workspace-view][hidden] {
+    display: none !important
+}
+
+.workspace-layout .sidebar {
+    width: 232px;
+    background: #0d2235
+}
+
+.workspace-layout main {
+    margin-left: 232px;
+    padding: 0 28px 30px;
+    max-width: none
+}
+
+.workspace-layout .brand {
+    height: 86px;
+    font-size: 22px;
+    padding: 20px;
+    gap: 14px
+}
+
+.workspace-layout .brand small {
+    font-size: 11px
+}
+
+.workspace-layout .nav-caption {
+    padding: 22px 23px 14px;
+    letter-spacing: 1px;
+    font-size: 13px;
+    color: #9cb8ce
+}
+
+.workspace-layout .sidebar nav {
+    gap: 8px;
+    padding: 0 12px;
+    overflow: auto
+}
+
+.workspace-layout .sidebar nav a {
+    font-size: 16px;
+    min-height: 52px;
+    padding: 12px 16px;
+    gap: 15px;
+    border-radius: 9px
+}
+
+.workspace-layout .sidebar nav a .icon {
+    width: 23px;
+    height: 23px
+}
+
+.workspace-layout .sidebar-close {
+    display: none
+}
+
+.workspace-layout .sidebar-bottom {
+    font-size: 13px;
+    padding: 18px 22px
+}
+
+.workspace-layout .sidebar-bottom small {
+    font-size: 12px
+}
+
+/* メニューを縮めても操作ボタンとアイコンは残し、再表示の入口を失わない。 */
+.workspace-layout.sidebar-collapsed .sidebar {
+    width: 78px
+}
+
+.workspace-layout.sidebar-collapsed main {
+    margin-left: 78px
+}
+
+.workspace-layout.sidebar-collapsed .brand {
+    padding: 18px;
+    justify-content: center
+}
+
+.workspace-layout.sidebar-collapsed .brand span,
+.workspace-layout.sidebar-collapsed .sidebar nav a span,
+.workspace-layout.sidebar-collapsed .nav-caption,
+.workspace-layout.sidebar-collapsed .sidebar-bottom {
+    display: none
+}
+
+.workspace-layout.sidebar-collapsed .sidebar nav {
+    padding: 18px 9px
+}
+
+.workspace-layout.sidebar-collapsed .sidebar nav a {
+    justify-content: center;
+    padding: 12px
+}
+
+.workspace-layout .page-header {
+    height: 86px;
+    gap: 18px
+}
+
+.workspace-layout .page-title {
+    gap: 16px;
+    align-items: center
+}
+
+.workspace-layout .page-title h1 {
+    font-size: 30px;
+    white-space: nowrap
+}
+
+.workspace-layout .page-title>span {
+    display: none
+}
+
+.workspace-layout .sidebar-toggle {
+    font-size: 23px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex-shrink: 0
+}
+
+.workspace-layout .header-tools {
+    gap: 22px
+}
+
+.workspace-layout .month-picker {
+    height: 46px;
+    padding: 0 10px
+}
+
+.workspace-layout .month-picker input {
+    width: 178px;
+    font-size: 20px
+}
+
+.workspace-layout .month-picker button {
+    font-size: 27px;
+    min-width: 24px
+}
+
+.workspace-layout .header-link {
+    font-size: 15px
+}
+
+.workspace-layout .account-menu summary {
+    font-size: 15px
+}
+
+.workspace-layout .account-menu summary small {
+    font-size: 12px
+}
+
+.workspace-layout .avatar {
+    width: 40px;
+    height: 40px
+}
+
+.workspace-layout button,
+.workspace-layout input,
+.workspace-layout select {
+    font-size: 15px;
+    min-height: 42px;
+    border-radius: 6px
+}
+
+.workspace-layout button {
+    padding: 8px 15px
+}
+
+.workspace-layout .icon {
+    width: 21px;
+    height: 21px
+}
+
+/* 検索リボンは初期状態で閉じ、CSV・印刷は常に上部から呼び出せる。 */
+.command-ribbon {
+    position: relative;
+    background: #112b40;
+    border: 1px solid #36536b;
+    border-radius: 10px;
+    margin-bottom: 20px
+}
+
+#searchRibbon>summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 13px 20px;
+    cursor: pointer;
+    list-style: none;
+    width: max-content;
+    max-width: 100%;
+    font-size: 17px;
+    font-weight: 650
+}
+
+#searchRibbon>summary::-webkit-details-marker {
+    display: none
+}
+
+#searchRibbon>summary:after {
+    content: '⌄';
+    color: #7ccaff;
+    font-size: 21px;
+    margin-left: 10px
+}
+
+#searchRibbon[open]>summary:after {
+    content: '⌃'
+}
+
+#searchRibbon>summary small {
+    font-size: 13px;
+    font-weight: 400;
+    color: #adc4d7
+}
+
+.ribbon-actions {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    display: flex;
+    gap: 10px
+}
+
+.workspace-layout #monthlySearch {
+    padding: 22px;
+    border: 0;
+    border-top: 1px solid #36536b;
+    border-radius: 0 0 10px 10px;
+    background: #0f263a;
+    box-shadow: none
+}
+
+.workspace-layout .filter-main {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end
+}
+
+.workspace-layout .filter-main label,
+.workspace-layout .filter-main label:first-child,
+.workspace-layout .filter-main .period-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    font-size: 14px;
+    min-width: 0;
+    white-space: normal
+}
+
+.workspace-layout .filter-main label input,
+.workspace-layout .filter-main label select {
+    font-size: 16px;
+    width: 100%;
+    height: 44px
+}
+
+.workspace-layout .period-inputs {
+    height: 44px;
+    padding: 0 10px;
+    gap: 8px;
+    justify-content: center;
+    white-space: nowrap
+}
+
+.workspace-layout .period-inputs input {
+    width: 30px !important;
+    min-height: 36px;
+    height: 36px !important;
+    padding: 0
+}
+
+.workspace-layout .filter-actions {
+    grid-column: 5/7;
+    grid-row: 2;
+    justify-content: flex-end;
+    margin: 0
+}
+
+.workspace-layout .filter-actions button {
+    font-size: 16px;
+    min-width: 120px;
+    min-height: 44px
+}
+
+.workspace-layout .filter-secondary {
+    margin-top: 18px;
+    padding-top: 18px;
+    gap: 20px;
+    flex-wrap: wrap
+}
+
+.workspace-layout .filter-secondary>label {
+    font-size: 14px;
+    gap: 12px
+}
+
+.workspace-layout .filter-secondary select {
+    font-size: 15px;
+    min-height: 40px
+}
+
+.workspace-layout .filter-secondary small {
+    font-size: 13px;
+    color: #b4cadd
+}
+
+.workspace-layout .week-buttons {
+    gap: 7px;
+    flex-wrap: wrap
+}
+
+.workspace-layout .week-buttons button {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 6px 13px
+}
+
+.workspace-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 25px 0 8px
+}
+
+.workspace-heading .eyebrow {
+    display: block;
+    color: #68bff9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 3px
+}
+
+.workspace-heading h2 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0;
+    font-weight: 650;
+    outline: none
+}
+
+.workspace-heading p {
+    font-size: 15px;
+    color: #adc4d8;
+    margin: 0;
+    text-align: right
+}
+
+.workspace-layout .scope {
+    height: auto;
+    min-height: 38px;
+    font-size: 13px;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap
+}
+
+.workspace-layout .scope b {
+    color: #d0e4f5
+}
+
+.workspace-layout .notice,
+.workspace-layout .error {
+    font-size: 15px;
+    padding: 14px 18px;
+    margin-bottom: 16px
+}
+
+.workspace-layout .data-warnings {
+    font-size: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px
+}
+
+.workspace-layout .data-warnings summary {
+    padding: 11px 16px
+}
+
+/* パネルの共通見出し・開閉ボタン。余白と揃った境界でグループを見分けられるようにする。 */
+.workspace-layout .panel {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #132d43, #0c2134);
+    box-shadow: 0 5px 20px #0002
+}
+
+.workspace-layout .panel-heading {
+    padding: 20px 22px 17px;
+    min-height: 72px;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #34526a66;
+    margin-bottom: 14px
+}
+
+.workspace-layout .panel-heading h2,
+.workspace-layout .horizontal-panel .panel-heading h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    white-space: normal;
+    flex: 1;
+    min-width: 0
+}
+
+.workspace-layout .panel-heading h2 small {
+    display: none
+}
+
+.workspace-layout .panel-hint {
+    font-size: 13px;
+    color: #b5cfdf;
+    white-space: normal
+}
+
+.workspace-layout .panel-collapse {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 4px 10px;
+    color: #b4cee2;
+    background: #10263a;
+    flex-shrink: 0
+}
+
+.workspace-layout .is-collapsed>.panel-heading {
+    margin-bottom: 0;
+    border-bottom: 0
+}
+
+.workspace-layout .is-collapsed>:not(.panel-heading) {
+    display: none !important
+}
+
+.workspace-layout .panel.is-collapsed {
+    height: auto !important;
+    min-height: 0 !important
+}
+
+/* KPIは4列×2段。数字と単位を大きくし、工程内の指標も同じ幅へ揃える。 */
+.workspace-layout .metric-group {
+    margin-bottom: 22px;
+    background: #0e2336
+}
+
+.workspace-layout .metric-group>.panel-heading {
+    margin-bottom: 0
+}
+
+.workspace-layout .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 20px
+}
+
+.workspace-layout .kpi-card,
+.workspace-layout .kpi-card.secondary-kpi,
+.workspace-layout .kpi-card:nth-child(4),
+.workspace-layout .kpi-card:nth-child(5) {
+    grid-column: auto;
+    height: auto;
+    min-height: 152px;
+    padding: 20px;
+    gap: 16px;
+    border-radius: 10px
+}
+
+.workspace-layout .kpi-icon {
+    width: 44px;
+    height: 44px
+}
+
+.workspace-layout .kpi-icon .icon {
+    width: 26px;
+    height: 26px
+}
+
+.workspace-layout .kpi-content h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 650
+}
+
+.workspace-layout .kpi-content p {
+    display: none
+}
+
+.workspace-layout .kpi-value {
+    font-size: 34px;
+    line-height: 1.5;
+    text-align: left;
+    margin: 6px 0 2px;
+    letter-spacing: -.5px
+}
+
+.workspace-layout .kpi-value small {
+    font-size: 15px;
+    letter-spacing: 0
+}
+
+.workspace-layout .kpi-change {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left
+}
+
+.workspace-layout .kpi-change small {
+    font-size: 12px;
+    display: inline
+}
+
+/* 概要は推移と構成比、不良分析は2つのランキングへ分け、各グラフに十分な幅を取る。 */
+.workspace-layout .primary-charts {
+    gap: 22px;
+    margin-bottom: 22px;
+    align-items: start
+}
+
+.workspace-layout .overview-charts {
+    grid-template-columns: 1.8fr 1fr
+}
+
+.workspace-layout .defect-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.workspace-layout .primary-charts>.panel {
+    height: auto;
+    min-height: 368px
+}
+
+.workspace-layout .chart-legend {
+    font-size: 13px;
+    gap: 14px;
+    flex-wrap: wrap
+}
+
+.workspace-layout .chart-legend span:before {
+    width: 9px;
+    height: 9px
+}
+
+.workspace-layout .chart {
+    height: 275px;
+    padding: 0 16px 10px
+}
+
+.workspace-layout .chart text,
+.workspace-layout .vertical-chart text {
+    font-size: 11px;
+    fill: #d1e3f2
+}
+
+.workspace-layout .composition {
+    height: 270px;
+    gap: 24px;
+    padding: 12px 22px 24px
+}
+
+.workspace-layout .donut-wrap {
+    max-width: 245px
+}
+
+.workspace-layout .donut-value strong {
+    font-size: 31px
+}
+
+.workspace-layout .donut-value small {
+    font-size: 14px
+}
+
+.workspace-layout .composition-legend {
+    font-size: 15px
+}
+
+.workspace-layout .composition-legend strong {
+    font-size: 23px;
+    margin-left: 16px
+}
+
+.workspace-layout .composition-legend small {
+    font-size: 14px;
+    margin-left: 16px
+}
+
+.workspace-layout .swatch {
+    width: 10px;
+    height: 10px
+}
+
+.workspace-layout .defect-charts>.panel {
+    min-height: 510px;
+    padding-bottom: 20px
+}
+
+.workspace-layout .horizontal-row {
+    grid-template-columns: minmax(140px, 1.05fr) 1.45fr 110px;
+    gap: 14px;
+    height: 39px;
+    min-height: 39px;
+    padding: 0 22px;
+    font-size: 15px
+}
+
+.workspace-layout .horizontal-row b {
+    font-size: 15px
+}
+
+.workspace-layout .bar-track {
+    height: 19px
+}
+
+.workspace-layout .bar-label {
+    color: #d6e7f5
+}
+
+.workspace-layout .chart-empty {
+    font-size: 17px;
+    min-height: 235px
+}
+
+.workspace-layout .secondary-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+    align-items: start
+}
+
+.workspace-layout .secondary-charts>.panel,
+.workspace-layout .secondary-charts>.panel:last-child {
+    grid-column: auto;
+    height: auto;
+    min-height: 345px
+}
+
+.workspace-layout .vertical-chart {
+    height: 250px;
+    padding: 0 18px 18px
+}
+
+.workspace-layout .machine-charts {
+    margin-bottom: 22px
+}
+
+.workspace-layout .machine-charts .vertical-chart {
+    height: 345px
+}
+
+/* 明細は16pxを基準に行間を確保し、必要なら表の中を横スクロールする。 */
+.workspace-layout table {
+    font-size: 15px
+}
+
+.workspace-layout th,
+.workspace-layout td {
+    padding: 11px 14px
+}
+
+.workspace-layout .details-panel {
+    min-height: 0;
+    margin-bottom: 22px
+}
+
+.workspace-layout .details-panel .panel-heading {
+    margin-bottom: 0
+}
+
+.workspace-layout .details-panel .table-scroll {
+    padding: 0 14px 14px
+}
+
+.workspace-layout .details-panel td {
+    height: 43px;
+    line-height: 1.6;
+    padding: 9px 12px;
+    max-width: 240px
+}
+
+.workspace-layout .details-panel th {
+    padding: 12px
+}
+
+.workspace-layout thead button {
+    font-size: 15px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0
+}
+
+.workspace-layout .pagination {
+    font-size: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end
+}
+
+.workspace-layout .pagination button {
+    font-size: 14px;
+    min-height: 35px;
+    height: 35px;
+    padding: 0 12px
+}
+
+.workspace-layout .pagination select {
+    font-size: 14px;
+    min-height: 35px;
+    height: 35px
+}
+
+.workspace-layout .supplementary {
+    gap: 0;
+    margin: 0
+}
+
+.workspace-layout details.panel {
+    margin-bottom: 20px
+}
+
+.workspace-layout details.panel>summary {
+    font-size: 18px;
+    padding: 19px 22px;
+    color: #e0eef9
+}
+
+.workspace-layout details.panel>summary small {
+    font-size: 14px;
+    display: inline-block;
+    color: #adc5d9
+}
+
+.workspace-layout .defect-columns {
+    gap: 24px;
+    padding: 8px 22px 22px
+}
+
+.workspace-layout .defect-link {
+    font-size: 15px;
+    min-height: 38px
+}
+
+.workspace-layout .defect-link small {
+    font-size: 12px
+}
+
+.workspace-layout .selected-label,
+.workspace-layout .note,
+.workspace-layout .warning {
+    font-size: 15px;
+    margin: 14px 22px
+}
+
+.workspace-layout .settings-grid {
+    gap: 32px;
+    padding: 10px 26px 28px
+}
+
+.workspace-layout .save-form {
+    gap: 18px
+}
+
+.workspace-layout .save-form h3 {
+    font-size: 21px
+}
+
+.workspace-layout .save-form p,
+.workspace-layout .save-form label {
+    font-size: 15px
+}
+
+.workspace-layout .save-form input {
+    max-width: 100%
+}
+
+.workspace-layout #operating .filters {
+    gap: 22px;
+    padding: 22px
+}
+
+.workspace-layout #operating label {
+    font-size: 15px
+}
+
+.workspace-layout footer {
+    font-size: 12px;
+    padding: 18px 0
+}
+
+/* 幅が狭い端末では項目を折り返す。文字を極端に縮めず、内容の読みやすさを維持する。 */
+@media(max-width:1550px) {
+    .workspace-layout .sidebar {
+        width: 212px
+    }
+
+    .workspace-layout main {
+        margin-left: 212px;
+        padding-left: 22px;
+        padding-right: 22px
+    }
+
+    .workspace-layout .sidebar nav a {
+        font-size: 15px;
+        padding: 12px
+    }
+
+    .workspace-layout .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .workspace-layout .filter-main {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .workspace-layout .filter-actions {
+        grid-column: 2/4;
+        grid-row: auto
+    }
+
+    .workspace-layout .overview-charts {
+        grid-template-columns: 1.5fr 1fr
+    }
+
+    .workspace-layout .horizontal-row {
+        grid-template-columns: 125px 1fr 95px;
+        font-size: 14px;
+        padding: 0 16px;
+        gap: 10px
+    }
+
+    .workspace-layout .horizontal-row b {
+        font-size: 14px
+    }
+
+    .workspace-layout .composition {
+        gap: 16px;
+        padding: 10px 16px 20px
+    }
+
+    .workspace-layout .donut-value strong {
+        font-size: 25px
+    }
+
+    .workspace-layout .composition-legend strong {
+        font-size: 20px
+    }
+
+    .workspace-heading {
+        align-items: flex-start
+    }
+
+    .workspace-heading p {
+        max-width: 55%
+    }
+}
+
+@media(max-width:1050px) {
+    .workspace-layout .sidebar {
+        width: 198px
+    }
+
+    .workspace-layout main {
+        margin-left: 198px;
+        padding: 0 18px 24px
+    }
+
+    .workspace-layout .brand {
+        justify-content: flex-start;
+        font-size: 20px
+    }
+
+    .workspace-layout .brand span,
+    .workspace-layout .nav-caption,
+    .workspace-layout .sidebar-bottom {
+        display: block
+    }
+
+    .workspace-layout .sidebar nav a {
+        justify-content: flex-start;
+        font-size: 14px;
+        gap: 10px
+    }
+
+    .workspace-layout .page-header {
+        height: auto;
+        min-height: 120px;
+        flex-wrap: wrap;
+        padding: 16px 0
+    }
+
+    .workspace-layout .header-tools {
+        margin-left: auto
+    }
+
+    .workspace-layout .header-link,
+    .workspace-layout .account-menu summary>span:nth-child(2) {
+        display: none
+    }
+
+    .workspace-layout .page-title h1 {
+        font-size: 24px
+    }
+
+    .workspace-layout .header-tools {
+        gap: 10px
+    }
+
+    .workspace-layout .month-picker input {
+        width: 153px;
+        font-size: 17px
+    }
+
+    .workspace-layout .primary-charts,
+    .workspace-layout .secondary-charts {
+        grid-template-columns: 1fr
+    }
+
+    .workspace-layout .overview-charts>.panel {
+        min-height: 0
+    }
+
+    .workspace-layout .kpi-card,
+    .workspace-layout .kpi-card.secondary-kpi {
+        padding: 16px;
+        gap: 10px
+    }
+
+    .workspace-layout .kpi-icon {
+        width: 32px;
+        height: 32px
+    }
+
+    .workspace-layout .kpi-value {
+        font-size: 28px
+    }
+
+    .workspace-layout .kpi-content h2 {
+        font-size: 16px
+    }
+
+    .workspace-layout .scope>span:last-child {
+        display: block
+    }
+
+    .workspace-layout .filter-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .workspace-layout .filter-actions {
+        grid-column: 1/-1
+    }
+
+    #searchRibbon>summary small {
+        display: none
+    }
+
+    .ribbon-actions {
+        gap: 6px
+    }
+
+    .ribbon-actions button {
+        font-size: 13px;
+        padding: 7px 10px
+    }
+
+    .workspace-layout .workspace-heading {
+        display: block
+    }
+
+    .workspace-heading p {
+        max-width: none;
+        text-align: left;
+        margin-top: 10px
+    }
+
+    .workspace-layout .settings-grid {
+        grid-template-columns: 1fr
+    }
+
+    .workspace-layout .defect-columns {
+        grid-template-columns: 1fr
+    }
+
+    .workspace-layout .composition .donut-wrap {
+        max-width: 220px
+    }
+}
+
+@media(max-width:700px) {
+    .workspace-layout .sidebar {
+        display: flex;
+        width: 78px
+    }
+
+    .workspace-layout main,
+    .workspace-layout.sidebar-collapsed main {
+        margin-left: 78px;
+        padding: 0 12px 20px
+    }
+
+    .workspace-layout .brand {
+        justify-content: center;
+        padding: 15px
+    }
+
+    .workspace-layout .brand span,
+    .workspace-layout .sidebar nav a span,
+    .workspace-layout .nav-caption,
+    .workspace-layout .sidebar-bottom {
+        display: none
+    }
+
+    .workspace-layout .sidebar nav {
+        padding: 14px 9px
+    }
+
+    .workspace-layout .sidebar nav a {
+        justify-content: center;
+        padding: 12px
+    }
+
+    .workspace-layout:not(.sidebar-collapsed) .sidebar-close {
+        display: block;
+        margin: 16px 12px
+    }
+
+    .workspace-layout:not(.sidebar-collapsed) .sidebar {
+        width: 232px;
+        box-shadow: 10px 0 35px #0009
+    }
+
+    .workspace-layout:not(.sidebar-collapsed) .sidebar nav a {
+        justify-content: flex-start
+    }
+
+    .workspace-layout:not(.sidebar-collapsed) .sidebar nav a span,
+    .workspace-layout:not(.sidebar-collapsed) .brand span {
+        display: block
+    }
+
+    .workspace-layout .page-header {
+        height: auto;
+        min-height: 125px;
+        gap: 12px;
+        padding: 16px 0
+    }
+
+    .workspace-layout .header-tools {
+        width: 100%
+    }
+
+    .workspace-layout .kpi-grid {
+        grid-template-columns: 1fr;
+        padding: 14px
+    }
+
+    .workspace-layout .kpi-value {
+        font-size: 34px
+    }
+
+    .workspace-layout .filter-main {
+        grid-template-columns: 1fr
+    }
+
+    .workspace-layout .filter-actions {
+        grid-column: 1
+    }
+
+    .workspace-layout .filter-secondary small {
+        display: block
+    }
+
+    .workspace-layout .filter-secondary>label {
+        flex-wrap: wrap
+    }
+
+    .command-ribbon {
+        padding-bottom: 56px
+    }
+
+    .ribbon-actions {
+        top: auto;
+        bottom: 9px;
+        left: 12px;
+        right: 12px;
+        justify-content: flex-end
+    }
+
+    .workspace-layout .panel-heading {
+        padding: 16px;
+        gap: 10px
+    }
+
+    .workspace-layout .panel-heading h2 {
+        font-size: 18px
+    }
+
+    .workspace-layout .horizontal-row {
+        grid-template-columns: 100px 1fr 75px;
+        gap: 7px;
+        padding: 0 12px;
+        font-size: 13px
+    }
+
+    .workspace-layout .horizontal-row b {
+        font-size: 13px
+    }
+
+    .workspace-layout .chart-legend {
+        font-size: 12px;
+        gap: 9px
+    }
+
+    .workspace-layout .composition {
+        gap: 12px;
+        padding: 12px
+    }
+
+    .workspace-layout .donut-value strong {
+        font-size: 24px
+    }
+
+    .workspace-layout .pagination>span:first-child {
+        width: auto
+    }
+
+    .workspace-layout .scope {
+        font-size: 12px
+    }
+}
+
+@media print {
+
+    .workspace-layout main,
+    .workspace-layout.sidebar-collapsed main {
+        margin: 0;
+        padding: 0
+    }
+
+    .workspace-layout .sidebar-toggle,
+    .workspace-layout .command-ribbon {
+        display: none
+    }
+
+    .workspace-layout .workspace-heading {
+        margin: 10px 0
+    }
+
+    .workspace-layout .workspace-heading h2 {
+        font-size: 23px
+    }
+
+    .workspace-layout .scope {
+        font-size: 12px
+    }
+
+    .workspace-layout .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    .workspace-layout .kpi-value {
+        font-size: 25px
+    }
+
+    .workspace-layout .panel-heading {
+        padding: 10px;
+        min-height: 40px
+    }
+
+    .workspace-layout details.panel:not([hidden]) {
+        display: block
+    }
+
+    .workspace-layout [data-workspace-view][hidden] {
+        display: none !important
+    }
+
+    .workspace-layout #detailTable tr[hidden] {
+        display: table-row !important
+    }
+
+    .workspace-layout .primary-charts>.panel,
+    .workspace-layout .secondary-charts>.panel {
+        min-height: 0
+    }
+
+    .workspace-layout .chart {
+        height: 200px
+    }
+
+    .workspace-layout .vertical-chart {
+        height: 180px
+    }
+}
+
+/* 表示方式と所属区分を区別し、同じ集計を分割表示・一覧表示で確認する。 */
+.display-mode {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 17px;
+}
+
+.display-mode button {
+    min-height: 44px;
+    padding: 10px 20px;
+}
+
+.display-mode button[aria-pressed="true"] {
+    background: #087fe8;
+    color: #fff;
+    border-color: #45b4ff;
+}
+
+.display-mode strong {
+    margin-left: auto;
+}
+
+.integrated-layout [data-workspace-view] {
+    scroll-margin-top: 24px;
+}
+
+.integrated-layout .workspace-heading {
+    border-bottom: 1px solid #31516d;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+    .display-mode strong {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* 分析条件のチェック欄は説明と横並びにし、通常の入力欄スタイルから分離する。 */
+#monthlySearch>label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#monthlySearch>label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+}
